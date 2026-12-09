@@ -36,6 +36,10 @@ Optional:
         - identifier (optional)
     - target_redshift_catalog (block):
         - catalog_arn (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -81,6 +85,11 @@ EOT
     target_redshift_catalog = optional(list(object({
       catalog_arn = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

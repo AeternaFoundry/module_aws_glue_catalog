@@ -75,5 +75,14 @@ resource "aws_glue_catalog" "glue_catalogs" {
       catalog_arn = target_redshift_catalog.value.catalog_arn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
